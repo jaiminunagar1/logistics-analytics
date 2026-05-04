@@ -1,0 +1,1641 @@
+{
+  "datasets": [
+    {
+      "name": "delivery_performance",
+      "displayName": "Delivery Performance Metrics",
+      "config": {
+        "source": "de_research.logistics.gold_delivery_performance_metrics",
+        "measures": [
+          {
+            "name": "total_deliveries",
+            "expr": "SUM(total_deliveries)",
+            "displayName": "Total Deliveries"
+          },
+          {
+            "name": "unique_loads",
+            "expr": "SUM(unique_loads)",
+            "displayName": "Unique Loads"
+          },
+          {
+            "name": "unique_customers",
+            "expr": "SUM(unique_customers)",
+            "displayName": "Unique Customers"
+          },
+          {
+            "name": "on_time_deliveries",
+            "expr": "SUM(on_time_deliveries)",
+            "displayName": "On-Time Deliveries"
+          },
+          {
+            "name": "late_deliveries",
+            "expr": "SUM(late_deliveries)",
+            "displayName": "Late Deliveries"
+          },
+          {
+            "name": "total_detention_minutes",
+            "expr": "SUM(total_detention_minutes)",
+            "displayName": "Total Detention Minutes"
+          },
+          {
+            "name": "avg_detention_minutes",
+            "expr": "AVG(avg_detention_minutes)",
+            "displayName": "Average Detention Minutes",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            }
+          },
+          {
+            "name": "avg_detention_hours",
+            "expr": "AVG(avg_detention_hours)",
+            "displayName": "Average Detention Hours",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "avg_delay_hours",
+            "expr": "AVG(avg_delay_hours)",
+            "displayName": "Average Delay Hours",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            }
+          },
+          {
+            "name": "on_time_rate_pct",
+            "expr": "AVG(on_time_rate_pct)",
+            "displayName": "On-Time Rate",
+            "format": {
+              "type": "percentage",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            }
+          },
+          {
+            "name": "late_delivery_rate_pct",
+            "expr": "AVG(late_delivery_rate_pct)",
+            "displayName": "Late Delivery Rate",
+            "format": {
+              "type": "percentage",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            }
+          },
+          {
+            "name": "states_served",
+            "expr": "COUNT(DISTINCT location_state)",
+            "displayName": "States Served"
+          }
+        ],
+        "version": 1.1,
+        "comment": "Delivery performance and service quality metrics by state and load type",
+        "dimensions": [
+          {
+            "name": "year",
+            "expr": "year",
+            "displayName": "Year"
+          },
+          {
+            "name": "month",
+            "expr": "month",
+            "displayName": "Month"
+          },
+          {
+            "name": "year_month",
+            "expr": "year_month",
+            "displayName": "Year Month"
+          },
+          {
+            "name": "location_state",
+            "expr": "location_state",
+            "displayName": "Location State"
+          },
+          {
+            "name": "load_type",
+            "expr": "load_type",
+            "displayName": "Load Type"
+          },
+          {
+            "name": "destination_state",
+            "expr": "destination_state",
+            "displayName": "Destination State"
+          }
+        ]
+      }
+    },
+    {
+      "name": "regional_performance",
+      "displayName": "Regional Performance Metrics",
+      "config": {
+        "source": "de_research.logistics.gold_regional_performance",
+        "measures": [
+          {
+            "name": "total_loads",
+            "expr": "SUM(total_loads)",
+            "displayName": "Total Loads"
+          },
+          {
+            "name": "total_revenue",
+            "expr": "SUM(total_revenue)",
+            "displayName": "Total Revenue",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 0.0
+              }
+            }
+          },
+          {
+            "name": "total_miles",
+            "expr": "SUM(total_miles)",
+            "displayName": "Total Miles"
+          },
+          {
+            "name": "total_fuel_gallons",
+            "expr": "SUM(total_fuel_gallons)",
+            "displayName": "Total Fuel Gallons"
+          },
+          {
+            "name": "avg_mpg",
+            "expr": "AVG(avg_mpg)",
+            "displayName": "Average MPG",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "on_time_deliveries",
+            "expr": "SUM(on_time_deliveries)",
+            "displayName": "On-Time Deliveries"
+          },
+          {
+            "name": "avg_detention_minutes",
+            "expr": "AVG(avg_detention_minutes)",
+            "displayName": "Average Detention Minutes",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            }
+          },
+          {
+            "name": "revenue_per_load",
+            "expr": "AVG(revenue_per_load)",
+            "displayName": "Revenue per Load",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "revenue_per_mile",
+            "expr": "AVG(revenue_per_mile)",
+            "displayName": "Revenue per Mile",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "on_time_rate_pct",
+            "expr": "AVG(on_time_rate_pct)",
+            "displayName": "On-Time Rate",
+            "format": {
+              "type": "percentage",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            }
+          },
+          {
+            "name": "fuel_efficiency_score",
+            "expr": "AVG(fuel_efficiency_score)",
+            "displayName": "Fuel Efficiency Score",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            }
+          }
+        ],
+        "version": 1.1,
+        "comment": "Regional performance metrics by state with revenue, efficiency, and on-time metrics",
+        "dimensions": [
+          {
+            "name": "year",
+            "expr": "year",
+            "displayName": "Year"
+          },
+          {
+            "name": "month",
+            "expr": "month",
+            "displayName": "Month"
+          },
+          {
+            "name": "year_month",
+            "expr": "year_month",
+            "displayName": "Year Month"
+          },
+          {
+            "name": "state",
+            "expr": "state",
+            "displayName": "State"
+          },
+          {
+            "name": "state_role",
+            "expr": "state_role",
+            "displayName": "State Role"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fleet_efficiency",
+      "displayName": "Fleet Efficiency Metrics",
+      "config": {
+        "source": "de_research.logistics.gold_fleet_efficiency_metrics",
+        "measures": [
+          {
+            "name": "total_trips",
+            "expr": "SUM(total_trips)",
+            "displayName": "Total Trips"
+          },
+          {
+            "name": "unique_drivers",
+            "expr": "SUM(unique_drivers)",
+            "displayName": "Unique Drivers"
+          },
+          {
+            "name": "total_miles",
+            "expr": "SUM(total_miles)",
+            "displayName": "Total Miles"
+          },
+          {
+            "name": "total_fuel_gallons",
+            "expr": "SUM(total_fuel_gallons)",
+            "displayName": "Total Fuel Gallons"
+          },
+          {
+            "name": "avg_mpg",
+            "expr": "AVG(avg_mpg)",
+            "displayName": "Average MPG",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "total_active_hours",
+            "expr": "SUM(total_active_hours)",
+            "displayName": "Total Active Hours"
+          },
+          {
+            "name": "total_idle_hours",
+            "expr": "SUM(total_idle_hours)",
+            "displayName": "Total Idle Hours"
+          },
+          {
+            "name": "idle_time_pct",
+            "expr": "AVG(idle_time_pct)",
+            "displayName": "Idle Time Percentage",
+            "format": {
+              "type": "percentage",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            }
+          },
+          {
+            "name": "estimated_fuel_cost",
+            "expr": "SUM(estimated_fuel_cost)",
+            "displayName": "Total Fuel Cost",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 0.0
+              }
+            }
+          },
+          {
+            "name": "fuel_cost_per_mile",
+            "expr": "AVG(fuel_cost_per_mile)",
+            "displayName": "Fuel Cost per Mile",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "miles_per_day",
+            "expr": "AVG(miles_per_day)",
+            "displayName": "Miles per Day",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 0.0
+              }
+            }
+          },
+          {
+            "name": "active_trucks",
+            "expr": "COUNT(DISTINCT truck_id)",
+            "displayName": "Active Trucks"
+          }
+        ],
+        "version": 1.1,
+        "comment": "Fleet efficiency and cost management metrics for analyzing truck performance",
+        "dimensions": [
+          {
+            "name": "year",
+            "expr": "year",
+            "displayName": "Year"
+          },
+          {
+            "name": "month",
+            "expr": "month",
+            "displayName": "Month"
+          },
+          {
+            "name": "year_month",
+            "expr": "year_month",
+            "displayName": "Year Month"
+          },
+          {
+            "name": "truck_id",
+            "expr": "truck_id",
+            "displayName": "Truck ID"
+          },
+          {
+            "name": "make",
+            "expr": "make",
+            "displayName": "Truck Make"
+          },
+          {
+            "name": "fuel_type",
+            "expr": "fuel_type",
+            "displayName": "Fuel Type"
+          },
+          {
+            "name": "home_terminal",
+            "expr": "home_terminal",
+            "displayName": "Home Terminal"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "8b315f7e",
+      "displayName": "Fleet Efficiency & Cost Management",
+      "layout": [
+        {
+          "widget": {
+            "name": "fleet_mpg_avg",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fleet_efficiency",
+                  "fields": [
+                    {
+                      "name": "measure(avg_mpg)",
+                      "expression": "MEASURE(`avg_mpg`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "title": "Fleet MPG Average",
+                "showTitle": true,
+                "contentAlignment": "center"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(avg_mpg)"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 2,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "total_fuel_cost",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fleet_efficiency",
+                  "fields": [
+                    {
+                      "name": "measure(estimated_fuel_cost)",
+                      "expression": "MEASURE(`estimated_fuel_cost`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "title": "Total Fuel Cost",
+                "showTitle": true,
+                "contentAlignment": "center"
+              },
+              "format": {
+                "numberFormat": {
+                  "formatType": "numeral",
+                  "format": "$0,0"
+                }
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(estimated_fuel_cost)"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 0,
+            "width": 2,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "fuel_cost_per_mile",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fleet_efficiency",
+                  "fields": [
+                    {
+                      "name": "measure(fuel_cost_per_mile)",
+                      "expression": "MEASURE(`fuel_cost_per_mile`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "title": "Fuel Cost per Mile",
+                "showTitle": true,
+                "contentAlignment": "center"
+              },
+              "format": {
+                "numberFormat": {
+                  "formatType": "numeral",
+                  "format": "$0.00"
+                }
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(fuel_cost_per_mile)"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 0,
+            "width": 2,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "idle_time_pct",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fleet_efficiency",
+                  "fields": [
+                    {
+                      "name": "measure(idle_time_pct)",
+                      "expression": "MEASURE(`idle_time_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "title": "Idle Time Percentage",
+                "showTitle": true,
+                "contentAlignment": "center"
+              },
+              "format": {
+                "percentFormat": {
+                  "formatType": "numeral",
+                  "format": "0.0%"
+                }
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(idle_time_pct)"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 2,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "miles_per_day",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fleet_efficiency",
+                  "fields": [
+                    {
+                      "name": "measure(miles_per_day)",
+                      "expression": "MEASURE(`miles_per_day`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "title": "Miles per Day",
+                "showTitle": true,
+                "contentAlignment": "center"
+              },
+              "format": {
+                "numberFormat": {
+                  "formatType": "numeral",
+                  "format": "0,0"
+                }
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(miles_per_day)"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 0,
+            "width": 2,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "active_trucks",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fleet_efficiency",
+                  "fields": [
+                    {
+                      "name": "measure(active_trucks)",
+                      "expression": "MEASURE(`active_trucks`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "title": "Active Trucks",
+                "showTitle": true,
+                "contentAlignment": "center"
+              },
+              "format": {
+                "numberFormat": {
+                  "formatType": "numeral",
+                  "format": "0,0"
+                }
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(active_trucks)"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 10,
+            "y": 0,
+            "width": 2,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "performance_by_terminal",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fleet_efficiency",
+                  "fields": [
+                    {
+                      "name": "measure(avg_mpg)",
+                      "expression": "MEASURE(`avg_mpg`)"
+                    },
+                    {
+                      "name": "measure(idle_time_pct)",
+                      "expression": "MEASURE(`idle_time_pct`)"
+                    },
+                    {
+                      "name": "measure(miles_per_day)",
+                      "expression": "MEASURE(`miles_per_day`)"
+                    },
+                    {
+                      "name": "home_terminal",
+                      "expression": "`home_terminal`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "title": "Fleet Performance by Terminal",
+                "showTitle": true
+              },
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fields": [
+                    {
+                      "fieldName": "measure(avg_mpg)"
+                    },
+                    {
+                      "fieldName": "measure(idle_time_pct)"
+                    },
+                    {
+                      "fieldName": "measure(miles_per_day)"
+                    }
+                  ],
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "home_terminal",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 12,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "monthly_trend",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fleet_efficiency",
+                  "fields": [
+                    {
+                      "name": "year_month",
+                      "expression": "`year_month`"
+                    },
+                    {
+                      "name": "measure(avg_mpg)",
+                      "expression": "MEASURE(`avg_mpg`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "title": "Monthly Fuel Efficiency Trend",
+                "showTitle": true
+              },
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "year_month",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(avg_mpg)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 12,
+            "width": 12,
+            "height": 9
+          }
+        },
+        {
+          "widget": {
+            "name": "truck_details_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fleet_efficiency",
+                  "fields": [
+                    {
+                      "name": "truck_id",
+                      "expression": "`truck_id`"
+                    },
+                    {
+                      "name": "make",
+                      "expression": "`make`"
+                    },
+                    {
+                      "name": "home_terminal",
+                      "expression": "`home_terminal`"
+                    },
+                    {
+                      "name": "measure(total_trips)",
+                      "expression": "MEASURE(`total_trips`)"
+                    },
+                    {
+                      "name": "measure(total_miles)",
+                      "expression": "MEASURE(`total_miles`)"
+                    },
+                    {
+                      "name": "measure(avg_mpg)",
+                      "expression": "MEASURE(`avg_mpg`)"
+                    },
+                    {
+                      "name": "measure(idle_time_pct)",
+                      "expression": "MEASURE(`idle_time_pct`)"
+                    },
+                    {
+                      "name": "measure(estimated_fuel_cost)",
+                      "expression": "MEASURE(`estimated_fuel_cost`)"
+                    },
+                    {
+                      "name": "measure(fuel_cost_per_mile)",
+                      "expression": "MEASURE(`fuel_cost_per_mile`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "title": "Detailed Truck Performance",
+                "showTitle": true
+              },
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "truck_id",
+                    "displayName": "Truck ID"
+                  },
+                  {
+                    "fieldName": "make",
+                    "displayName": "Make"
+                  },
+                  {
+                    "fieldName": "home_terminal",
+                    "displayName": "Terminal"
+                  },
+                  {
+                    "fieldName": "measure(total_trips)",
+                    "displayName": "Trips"
+                  },
+                  {
+                    "fieldName": "measure(total_miles)",
+                    "displayName": "Miles"
+                  },
+                  {
+                    "fieldName": "measure(avg_mpg)",
+                    "displayName": "Avg MPG"
+                  },
+                  {
+                    "fieldName": "measure(idle_time_pct)",
+                    "displayName": "Idle %"
+                  },
+                  {
+                    "fieldName": "measure(estimated_fuel_cost)",
+                    "displayName": "Fuel Cost"
+                  },
+                  {
+                    "fieldName": "measure(fuel_cost_per_mile)",
+                    "displayName": "Cost/Mile"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 21,
+            "width": 12,
+            "height": 12
+          }
+        },
+        {
+          "widget": {
+            "name": "cost_savings_card",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Cost Savings Opportunity\n",
+                "\n",
+                "Identify efficiency improvements by comparing current fleet performance against industry benchmarks.\n",
+                "\n",
+                "* **Target**: 6.5 MPG fleet average\n",
+                "* **Action**: Review Bottom 10 trucks for maintenance needs\n",
+                "* **Impact**: Potential fuel cost reduction through idle time management"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 33,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "idle_vs_efficiency",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fleet_efficiency",
+                  "fields": [
+                    {
+                      "name": "home_terminal",
+                      "expression": "`home_terminal`"
+                    },
+                    {
+                      "name": "measure(estimated_fuel_cost)",
+                      "expression": "MEASURE(`estimated_fuel_cost`)"
+                    },
+                    {
+                      "name": "measure(idle_time_pct)",
+                      "expression": "MEASURE(`idle_time_pct`)"
+                    },
+                    {
+                      "name": "measure(avg_mpg)",
+                      "expression": "MEASURE(`avg_mpg`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "title": "Idle Time vs Fuel Efficiency",
+                "showTitle": true
+              },
+              "widgetType": "scatter",
+              "encodings": {
+                "x": {
+                  "fieldName": "measure(idle_time_pct)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(avg_mpg)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "home_terminal",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "size": {
+                  "fieldName": "measure(estimated_fuel_cost)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 39,
+            "width": 12,
+            "height": 10
+          }
+        },
+        {
+          "widget": {
+            "name": "truck_utilization_heatmap",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fleet_efficiency",
+                  "fields": [
+                    {
+                      "name": "measure(miles_per_day)",
+                      "expression": "MEASURE(`miles_per_day`)"
+                    },
+                    {
+                      "name": "month",
+                      "expression": "`month`"
+                    },
+                    {
+                      "name": "make",
+                      "expression": "`make`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "title": "Truck Utilization Matrix",
+                "showTitle": true
+              },
+              "widgetType": "heatmap",
+              "encodings": {
+                "x": {
+                  "fieldName": "month",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "make",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "color": {
+                  "fieldName": "measure(miles_per_day)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 49,
+            "width": 12,
+            "height": 10
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "delivery_performance",
+      "displayName": "Delivery Performance & Regional Analysis",
+      "layout": [
+        {
+          "widget": {
+            "name": "on_time_rate",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "delivery_performance",
+                  "fields": [
+                    {
+                      "name": "measure(on_time_rate_pct)",
+                      "expression": "MEASURE(`on_time_rate_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "format": {
+                "percentFormat": {
+                  "formatType": "numeral",
+                  "format": "0.0%"
+                }
+              },
+              "frame": {
+                "title": "On-Time Delivery Rate",
+                "showTitle": true,
+                "contentAlignment": "center"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(on_time_rate_pct)"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 2,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "late_rate",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "delivery_performance",
+                  "fields": [
+                    {
+                      "name": "measure(late_delivery_rate_pct)",
+                      "expression": "MEASURE(`late_delivery_rate_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "format": {
+                "percentFormat": {
+                  "formatType": "numeral",
+                  "format": "0.0%"
+                }
+              },
+              "frame": {
+                "title": "Late Delivery Rate",
+                "showTitle": true,
+                "contentAlignment": "center"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(late_delivery_rate_pct)"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 0,
+            "width": 2,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "avg_detention_hours",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "delivery_performance",
+                  "fields": [
+                    {
+                      "name": "measure(avg_detention_hours)",
+                      "expression": "MEASURE(`avg_detention_hours`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "format": {
+                "numberFormat": {
+                  "formatType": "numeral",
+                  "format": "0.00"
+                }
+              },
+              "frame": {
+                "title": "Avg Detention Time",
+                "showTitle": true,
+                "contentAlignment": "center"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(avg_detention_hours)"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 0,
+            "width": 2,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "total_deliveries",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "delivery_performance",
+                  "fields": [
+                    {
+                      "name": "measure(total_deliveries)",
+                      "expression": "MEASURE(`total_deliveries`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "format": {
+                "numberFormat": {
+                  "formatType": "numeral",
+                  "format": "0,0"
+                }
+              },
+              "frame": {
+                "title": "Total Deliveries",
+                "showTitle": true,
+                "contentAlignment": "center"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(total_deliveries)"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 2,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "avg_delay_hours",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "delivery_performance",
+                  "fields": [
+                    {
+                      "name": "measure(avg_delay_hours)",
+                      "expression": "MEASURE(`avg_delay_hours`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "format": {
+                "numberFormat": {
+                  "formatType": "numeral",
+                  "format": "0.0"
+                }
+              },
+              "frame": {
+                "title": "Avg Delay Hours",
+                "showTitle": true,
+                "contentAlignment": "center"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(avg_delay_hours)"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 0,
+            "width": 2,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "states_served",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "delivery_performance",
+                  "fields": [
+                    {
+                      "name": "measure(states_served)",
+                      "expression": "MEASURE(`states_served`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "format": {
+                "numberFormat": {
+                  "formatType": "numeral",
+                  "format": "0"
+                }
+              },
+              "frame": {
+                "title": "States Served",
+                "showTitle": true,
+                "contentAlignment": "center"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(states_served)"
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 10,
+            "y": 0,
+            "width": 2,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "monthly_ontime_trend",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "delivery_performance",
+                  "fields": [
+                    {
+                      "name": "year_month",
+                      "expression": "`year_month`"
+                    },
+                    {
+                      "name": "measure(on_time_rate_pct)",
+                      "expression": "MEASURE(`on_time_rate_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "title": "Monthly On-Time Rate Trend",
+                "showTitle": true
+              },
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "year_month",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(on_time_rate_pct)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 12,
+            "height": 9
+          }
+        },
+        {
+          "widget": {
+            "name": "performance_by_loadtype",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "delivery_performance",
+                  "fields": [
+                    {
+                      "name": "load_type",
+                      "expression": "`load_type`"
+                    },
+                    {
+                      "name": "measure(on_time_deliveries)",
+                      "expression": "MEASURE(`on_time_deliveries`)"
+                    },
+                    {
+                      "name": "measure(late_deliveries)",
+                      "expression": "MEASURE(`late_deliveries`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "title": "Delivery Performance by Load Type",
+                "showTitle": true
+              },
+              "mark": {
+                "layout": "stack"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "load_type",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fields": [
+                    {
+                      "fieldName": "measure(on_time_deliveries)"
+                    },
+                    {
+                      "fieldName": "measure(late_deliveries)"
+                    }
+                  ],
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 15,
+            "width": 6,
+            "height": 10
+          }
+        },
+        {
+          "widget": {
+            "name": "regional_scorecard",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "regional_performance",
+                  "fields": [
+                    {
+                      "name": "state",
+                      "expression": "`state`"
+                    },
+                    {
+                      "name": "measure(total_loads)",
+                      "expression": "MEASURE(`total_loads`)"
+                    },
+                    {
+                      "name": "measure(total_revenue)",
+                      "expression": "MEASURE(`total_revenue`)"
+                    },
+                    {
+                      "name": "measure(revenue_per_load)",
+                      "expression": "MEASURE(`revenue_per_load`)"
+                    },
+                    {
+                      "name": "measure(on_time_rate_pct)",
+                      "expression": "MEASURE(`on_time_rate_pct`)"
+                    },
+                    {
+                      "name": "measure(fuel_efficiency_score)",
+                      "expression": "MEASURE(`fuel_efficiency_score`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "title": "Regional Performance Scorecard",
+                "showTitle": true
+              },
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "state",
+                    "displayName": "State"
+                  },
+                  {
+                    "fieldName": "measure(total_loads)",
+                    "displayName": "Total Loads"
+                  },
+                  {
+                    "fieldName": "measure(total_revenue)",
+                    "displayName": "Total Revenue"
+                  },
+                  {
+                    "fieldName": "measure(revenue_per_load)",
+                    "displayName": "Revenue per Load"
+                  },
+                  {
+                    "fieldName": "measure(on_time_rate_pct)",
+                    "displayName": "On-Time Rate"
+                  },
+                  {
+                    "fieldName": "measure(fuel_efficiency_score)",
+                    "displayName": "Efficiency Score"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 25,
+            "width": 12,
+            "height": 12
+          }
+        },
+        {
+          "widget": {
+            "name": "top_states_volume",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "delivery_performance",
+                  "fields": [
+                    {
+                      "name": "location_state",
+                      "expression": "`location_state`"
+                    },
+                    {
+                      "name": "measure(total_deliveries)",
+                      "expression": "MEASURE(`total_deliveries`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "title": "Top 10 States by Delivery Volume",
+                "showTitle": true
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "location_state",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(total_deliveries)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 15,
+            "width": 6,
+            "height": 10
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
